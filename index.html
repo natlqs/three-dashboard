@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智慧工业大数据可视化平台</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 3D 背景画布 -->
+  <canvas id="webgl"></canvas>
+
+  <!-- 大屏 HUD 覆盖层 -->
+  <div class="hud">
+    <!-- 顶部标题栏 -->
+    <header class="header">
+      <div class="header-side header-left">
+        <span class="tag">监控中心</span>
+        <span class="date-info" id="date-str">--</span>
+      </div>
+      <div class="title-box">
+        <h1>智慧工业大数据可视化平台</h1>
+      </div>
+      <div class="header-side header-right">
+        <span class="date-info" id="time-str">--:--:--</span>
+        <span class="tag online">系统在线</span>
+      </div>
+    </header>
+
+    <!-- 主体面板区 -->
+    <main class="panels">
+      <!-- 左列 -->
+      <div class="col col-side">
+        <section class="panel">
+          <div class="panel-title"><span>产能趋势分析</span></div>
+          <div class="chart" id="chart-trend"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-title"><span>设备类型占比</span></div>
+          <div class="chart" id="chart-device"></div>
+        </section>
+      </div>
+
+      <!-- 中列 -->
+      <div class="col col-center">
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="kpi-label">今日总产量</div>
+            <div class="kpi-value"><span id="kpi-output">0</span><small>件</small></div>
+            <div class="kpi-trend up" id="kpi-output-trend">▲ 0%</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">在线设备</div>
+            <div class="kpi-value"><span id="kpi-devices">0</span><small>台</small></div>
+            <div class="kpi-trend up" id="kpi-devices-trend">▲ 0%</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">综合能耗</div>
+            <div class="kpi-value"><span id="kpi-energy">0</span><small>kWh</small></div>
+            <div class="kpi-trend down" id="kpi-energy-trend">▼ 0%</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">今日告警</div>
+            <div class="kpi-value warn"><span id="kpi-alarm">0</span><small>次</small></div>
+            <div class="kpi-trend down" id="kpi-alarm-trend">▼ 0%</div>
+          </div>
+        </div>
+        <div class="center-spacer"></div>
+        <section class="panel panel-wide">
+          <div class="panel-title"><span>实时流量监控</span></div>
+          <div class="chart" id="chart-flow"></div>
+        </section>
+      </div>
+
+      <!-- 右列 -->
+      <div class="col col-side">
+        <section class="panel">
+          <div class="panel-title"><span>告警类型统计</span></div>
+          <div class="chart" id="chart-alarm"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-title"><span>车间产量排行</span></div>
+          <div class="chart" id="chart-rank"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- 扫描线装饰 -->
+  <div class="scanlines"></div>
+
+  <!-- 依赖：本地优先，CDN 兜底 -->
+  <script src="lib/echarts.min.js"></script>
+  <script>
+    if (!window.echarts) document.write('<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"><\/script>');
+  </script>
+  <script src="lib/three.min.js"></script>
+  <script>
+    if (!window.THREE) document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"><\/script>');
+  </script>
+
+  <!-- 业务脚本 -->
+  <script src="js/data.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
